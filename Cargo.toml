@@ -3,6 +3,7 @@ name = "henry-ruffle-patcher"
 version = "1.0.0"
 edition = "2021"
 description = "Converts your own copy of The Henry Stickmin Collection so it runs in the Ruffle Flash player"
+license = "CC-BY-NC-SA-4.0"
 
 [[bin]]
 name = "HenryRufflePatcher"

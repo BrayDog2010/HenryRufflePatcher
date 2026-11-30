@@ -54,14 +54,6 @@ cargo build --release
 
 This also builds the launcher (`launcher/`) and embeds it, producing `target/release/HenryRufflePatcher.exe`.
 
-### Rebuilding the stand-in classes (optional)
-
-`src/shim.abc` is committed, so this is only needed after changing `shim/scripts/`. It needs Java and [JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler):
-
-```
-python tools/build_shim.py path/to/ffdec-cli.jar
-```
-
 ### Testing tip
 
 Starting Ruffle with `-PrfixAutoStart=BtB` (or `EtP`, `StD`, `ItA`, `FtC`, `CtM`) starts that game a few seconds after the menu appears, which is handy for testing without clicking through the menu. The launcher also has `--steam-selftest` (read-only check of the Steam connection).
