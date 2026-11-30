@@ -1,0 +1,12 @@
+[package]
+name = "henry-ruffle-patcher"
+version = "1.0.0"
+edition = "2021"
+description = "Converts your own copy of The Henry Stickmin Collection so it runs in the Ruffle Flash player"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

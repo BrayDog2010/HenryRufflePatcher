@@ -1,0 +1,4 @@
+# Compiled ActionScript, embedded as-is
+*.abc binary
+# Embedded with include_str!; must keep its Windows line endings exactly
+src/readme-ruffle.txt -text

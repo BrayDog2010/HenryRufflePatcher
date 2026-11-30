@@ -1,0 +1,7 @@
+# Rust build output
+/target/
+/launcher/target/
+
+# Scratch output from rebuilding the shim
+/build/
+__pycache__/

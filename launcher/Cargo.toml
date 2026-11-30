@@ -1,0 +1,12 @@
+[package]
+name = "henry-launcher"
+version = "1.0.0"
+edition = "2021"
+description = "Version picker for The Henry Stickmin Collection (Ruffle / original)"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
