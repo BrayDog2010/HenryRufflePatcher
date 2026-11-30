@@ -60,4 +60,17 @@ Starting Ruffle with `-PrfixAutoStart=BtB` (or `EtP`, `StD`, `ItA`, `FtC`, `CtM`
 
 ## Licenses
 
-Ruffle is downloaded from its official GitHub releases and is licensed under MIT/Apache-2.0.
+Copyright © 2026 BrayDog2010.
+
+This tool's code is licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (CC BY-NC-SA 4.0) – see [`LICENSE`](LICENSE). In short:
+
+- **You can** use it, fix bugs, modify it, and share it or your changes.
+- **Give credit** – link back to this project.
+- **NonCommercial** – you can't sell it or make people pay for it (or for a modified version).
+- **ShareAlike** – if you share a modified version, it must be under this same license, so the changes stay open for everyone.
+
+**The game is not covered.** The license applies only to this tool's own code. *The Henry Stickmin Collection* belongs to Innersloth, and this license gives no rights to the game or to files converted from it – converted game files may not be shared, uploaded or sold.
+
+Ruffle, which the tool downloads from its official GitHub releases, is licensed separately under MIT/Apache-2.0.
+
+Bug reports and pull requests are welcome!
