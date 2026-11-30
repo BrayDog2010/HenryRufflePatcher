@@ -1,4 +1,4 @@
-# Henry Stickmin Collection → Ruffle patcher
+# HenryRufflePatcher
 
 A small Windows tool that converts **your own copy** of *The Henry Stickmin Collection* (Steam) so it can also be played in [Ruffle](https://ruffle.rs), the modern open-source Flash player, instead of the old Adobe AIR runtime it ships with.
 
