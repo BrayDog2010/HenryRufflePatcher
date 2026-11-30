@@ -4,6 +4,10 @@ version = "1.0.0"
 edition = "2021"
 description = "Converts your own copy of The Henry Stickmin Collection so it runs in the Ruffle Flash player"
 
+[[bin]]
+name = "HenryRufflePatcher"
+path = "src/main.rs"
+
 [dependencies]
 
 [profile.release]

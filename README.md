@@ -12,7 +12,6 @@ A small Windows tool that converts **your own copy** of *The Henry Stickmin Coll
 - **Converts the game for Ruffle** – the same four files (`Henry.swf`, `HenryFtC.swf`, `HenryCtM.swf`, `HenryCtM2.swf`), compressed like the originals.
 - **Adds a launcher** as `HenryStickmin.exe`, so Steam's Play button asks whether to play the Ruffle version or the original (with "remember my choice"; hold Shift to get the question back). No Steam launch options needed.
 - **Steam achievements** work in the Ruffle version too – the launcher passes the ones you earn on to Steam.
-- **Low memory use** – each game is only loaded when you play it (the menu uses ~600 MB in Ruffle instead of ~5.7 GB).
 - **Keeps Ruffle up to date** – installs the newest *stable* Ruffle release (never nightly/beta builds); the patcher and the launcher both check for updates.
 - **Repair / undo** – run it again to check the install, repair it (e.g. after Steam updates or verifies the game) or put everything back exactly as Steam installed it.
 
@@ -53,7 +52,7 @@ Requirements: Windows, [Rust](https://rustup.rs) (stable, MSVC toolchain).
 cargo build --release
 ```
 
-This also builds the launcher (`launcher/`) and embeds it, producing `target/release/henry-ruffle-patcher.exe`.
+This also builds the launcher (`launcher/`) and embeds it, producing `target/release/HenryRufflePatcher.exe`.
 
 ### Rebuilding the stand-in classes (optional)
 
