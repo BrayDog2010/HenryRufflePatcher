@@ -1,0 +1,93 @@
+# Builds HenryRufflePatcher.exe and publishes a GitHub release.
+# Start it from the repository's Actions tab ("Release" > "Run workflow").
+# The version comes from Cargo.toml - bump it before releasing a new version.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "Extra release notes (optional, shown at the top)"
+        required: false
+        default: ""
+      draft:
+        description: "Create as a draft (check it, then publish it yourself)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the version from Cargo.toml
+        id: version
+        shell: pwsh
+        run: |
+          $m = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if (-not $m) { throw "No version found in Cargo.toml" }
+          $v = $m.Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "tag=v$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Releasing version $v"
+
+      - name: Make sure this version hasn't been released yet
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -eq 0) { throw "$env:TAG is already released. Bump the version in Cargo.toml first." }
+          git rev-parse -q --verify "refs/tags/$env:TAG" *> $null
+          if ($LASTEXITCODE -eq 0) { throw "The tag $env:TAG already exists. Bump the version in Cargo.toml first." }
+          exit 0
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Prepare the files and release notes
+        shell: pwsh
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          EXTRA_NOTES: ${{ inputs.notes }}
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/HenryRufflePatcher.exe dist/
+          $hash = (Get-FileHash dist/HenryRufflePatcher.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  HenryRufflePatcher.exe" | Out-File dist/SHA256SUMS.txt -Encoding ascii
+
+          $notes = @()
+          if ($env:EXTRA_NOTES) { $notes += $env:EXTRA_NOTES; $notes += "" }
+          $file = ".github/release-notes/$env:TAG.md"
+          if (Test-Path $file) { $notes += (Get-Content $file -Raw).TrimEnd(); $notes += "" }
+          $notes += "## How to install"
+          $notes += ""
+          $notes += "1. Download **HenryRufflePatcher.exe** below and run it. Windows may show a SmartScreen warning because the program isn't code-signed - click *More info* > *Run anyway*."
+          $notes += "2. It finds The Henry Stickmin Collection in your Steam library and converts it (the original is kept)."
+          $notes += "3. Press **Play** in Steam and pick the Ruffle version or the original."
+          $notes += ""
+          $notes += "Run it again any time to repair, update or undo everything."
+          $notes += ""
+          $notes -join "`n" | Out-File notes.md -Encoding utf8
+
+      - name: Create the GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          DRAFT: ${{ inputs.draft }}
+        run: |
+          $a = @($env:TAG, "dist/HenryRufflePatcher.exe", "dist/SHA256SUMS.txt",
+                 "--title", "HenryRufflePatcher $env:TAG",
+                 "--notes-file", "notes.md", "--generate-notes",
+                 "--target", $env:GITHUB_SHA)
+          if ($env:DRAFT -eq "true") { $a += "--draft" }
+          gh release create @a
