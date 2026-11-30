@@ -54,16 +54,6 @@ cargo build --release
 
 This also builds the launcher (`launcher/`) and embeds it, producing `target/release/HenryRufflePatcher.exe`.
 
-### Making a release
-
-Releases are built by GitHub Actions (`.github/workflows/release.yml`):
-
-1. Bump `version` in `Cargo.toml` (the release is tagged `v<version>`).
-2. Optionally add release notes in `.github/release-notes/v<version>.md`.
-3. Commit and push, then go to **Actions → Release → Run workflow**. You can add extra notes there, or create the release as a draft.
-
-The workflow builds `HenryRufflePatcher.exe` and publishes a release with the exe, a SHA-256 checksum, your notes, GitHub's automatic list of changes and install instructions. It refuses to run if that version was already released.
-
 ### Testing tip
 
 Starting Ruffle with `-PrfixAutoStart=BtB` (or `EtP`, `StD`, `ItA`, `FtC`, `CtM`) starts that game a few seconds after the menu appears, which is handy for testing without clicking through the menu. The launcher also has `--steam-selftest` (read-only check of the Steam connection).
