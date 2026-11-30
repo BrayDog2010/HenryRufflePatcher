@@ -61,8 +61,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item target/release/HenryRufflePatcher.exe dist/
-          $hash = (Get-FileHash dist/HenryRufflePatcher.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  HenryRufflePatcher.exe" | Out-File dist/SHA256SUMS.txt -Encoding ascii
 
           $notes = @()
           if ($env:EXTRA_NOTES) { $notes += $env:EXTRA_NOTES; $notes += "" }
@@ -85,7 +83,7 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           DRAFT: ${{ inputs.draft }}
         run: |
-          $a = @($env:TAG, "dist/HenryRufflePatcher.exe", "dist/SHA256SUMS.txt",
+          $a = @($env:TAG, "dist/HenryRufflePatcher.exe",
                  "--title", "HenryRufflePatcher $env:TAG",
                  "--notes-file", "notes.md", "--generate-notes",
                  "--target", $env:GITHUB_SHA)
